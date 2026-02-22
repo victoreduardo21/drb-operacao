@@ -1,0 +1,5 @@
+{
+  "name": "DRB Logistica operação",
+  "description": "Sistema de gestão operacional em tempo real para monitoramento de frotas, terminais e viagens.",
+  "requestFramePermissions": ["geolocation"]
+}
