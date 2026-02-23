@@ -101,6 +101,13 @@ export default function App() {
     }
   };
 
+  const handleLogout = () => {
+    setUser(null);
+    setLoginEmail('');
+    setLoginPass('');
+    setActiveTab('dashboard');
+  };
+
   if (!user) {
     return (
       <div className="min-h-screen flex font-sans">
@@ -223,7 +230,12 @@ export default function App() {
 
   return (
     <div className="flex h-screen bg-slate-50 font-sans overflow-hidden">
-      <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} user={user} />
+      <Sidebar 
+        activeTab={activeTab} 
+        setActiveTab={setActiveTab} 
+        user={user} 
+        onLogout={handleLogout} 
+      />
       
       <main className="flex-1 flex flex-col overflow-hidden">
         <header className="h-12 bg-white border-b border-slate-200 flex items-center justify-between px-6">
@@ -241,23 +253,28 @@ export default function App() {
           </div>
         </header>
 
-        <div className="flex-1 overflow-y-auto p-5">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeTab}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.2 }}
-              className="h-full"
-            >
-              {activeTab === 'dashboard' && <Dashboard data={data} />}
-              {activeTab === 'calls' && <CallsMonitor refreshData={loadData} />}
-              {activeTab === 'map' && <Map data={data} />}
-              {activeTab === 'trips' && <TripTimeline trips={data.trips} />}
-              {activeTab === 'terminals' && <TerminalList terminals={data.terminals} refreshData={loadData} />}
-            </motion.div>
-          </AnimatePresence>
+        <div className="flex-1 overflow-hidden p-5">
+          {activeTab === 'map' ? (
+            <div className="h-full w-full">
+              <Map data={data} />
+            </div>
+          ) : (
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeTab}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.2 }}
+                className="h-full flex flex-col overflow-y-auto custom-scrollbar"
+              >
+                {activeTab === 'dashboard' && <Dashboard data={data} />}
+                {activeTab === 'calls' && <CallsMonitor refreshData={loadData} />}
+                {activeTab === 'trips' && <TripTimeline trips={data.trips} />}
+                {activeTab === 'terminals' && <TerminalList terminals={data.terminals} refreshData={loadData} />}
+              </motion.div>
+            </AnimatePresence>
+          )}
         </div>
       </main>
     </div>

@@ -13,9 +13,10 @@ interface SidebarProps {
   activeTab: string;
   setActiveTab: (tab: string) => void;
   user: User | null;
+  onLogout: () => void;
 }
 
-export default function Sidebar({ activeTab, setActiveTab, user }: SidebarProps) {
+export default function Sidebar({ activeTab, setActiveTab, user, onLogout }: SidebarProps) {
   const menuItems = [
     { id: 'dashboard', label: 'Painel Geral', icon: LayoutGrid },
     { id: 'calls', label: 'Chamadas Ativas', icon: Activity },
@@ -92,7 +93,10 @@ export default function Sidebar({ activeTab, setActiveTab, user }: SidebarProps)
               </div>
             </div>
           </div>
-          <button className="text-slate-500 hover:text-white transition-colors p-1">
+          <button 
+            onClick={onLogout}
+            className="text-slate-500 hover:text-white transition-colors p-1"
+          >
             <LogOut size={16} />
           </button>
         </div>

@@ -72,19 +72,38 @@ export default function TripTimeline({ trips }: TripTimelineProps) {
                 </div>
               </div>
 
-              <div className="relative px-2">
+              <div className="relative px-2 mt-2">
                 <div className="absolute top-3 left-0 w-full h-0.5 bg-slate-100" />
                 <div className="flex justify-between relative z-10">
-                  {['INI', 'ORI', 'ROTA', 'DES', 'FIM'].map((step, sIdx) => {
-                    const isActive = sIdx <= (trip.timeline.length > 0 ? trip.timeline.length : -1);
+                  {['Início', 'Origem', 'Em Rota', 'Destino', 'Fim'].map((step, sIdx) => {
+                    const event = trip.timeline[sIdx];
+                    const isActive = sIdx < trip.timeline.length;
+                    const isCurrent = sIdx === trip.timeline.length - 1;
+                    
                     return (
-                      <div key={step} className="flex flex-col items-center gap-1">
+                      <div key={step} className="flex flex-col items-center gap-1 flex-1">
                         <div className={`w-6 h-6 rounded-full flex items-center justify-center border-2 transition-all ${
-                          isActive ? 'bg-emerald-500 border-emerald-500 text-white' : 'bg-white border-slate-200 text-slate-300'
+                          isActive 
+                            ? isCurrent ? 'bg-blue-600 border-blue-600 text-white animate-pulse' : 'bg-emerald-500 border-emerald-500 text-white' 
+                            : 'bg-white border-slate-200 text-slate-300'
                         }`}>
-                          {isActive ? <CheckCircle2 size={12} /> : <span className="text-[8px] font-bold">{step}</span>}
+                          {isActive ? <CheckCircle2 size={12} /> : <span className="text-[8px] font-bold">{sIdx + 1}</span>}
                         </div>
-                        <span className={`text-[8px] font-bold ${isActive ? 'text-emerald-600' : 'text-slate-400'}`}>{step}</span>
+                        <div className="flex flex-col items-center">
+                          <span className={`text-[8px] font-bold text-center leading-tight ${isActive ? 'text-slate-900' : 'text-slate-400'}`}>
+                            {step}
+                          </span>
+                          {isActive && event && (
+                            <div className="flex flex-col items-center mt-0.5 leading-none">
+                              <span className="text-[6px] font-medium text-slate-400">
+                                {new Date(event.timestamp).toLocaleDateString([], { day: '2-digit', month: '2-digit' })}
+                              </span>
+                              <span className="text-[7px] font-bold text-blue-600">
+                                {new Date(event.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                              </span>
+                            </div>
+                          )}
+                        </div>
                       </div>
                     );
                   })}
